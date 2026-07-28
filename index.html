@@ -1,0 +1,627 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин Донатов и Второй Сезон</title>
+    <style>
+        :root {
+            --bg-color: #0b0914;
+            --card-bg: #131022;
+            --card-border: #2a224a;
+            --accent-purple: #9d4edd;
+            --accent-glow: #c77dff;
+            --text-main: #f8f9fa;
+            --text-muted: #adb5bd;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(60, 9, 108, 0.15) 0%, transparent 40%);
+        }
+
+        header {
+            text-align: center;
+            margin: 50px 0 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #e0aaff, #c77dff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(199, 125, 255, 0.3);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Блок донатов (СВЕРХУ) */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 90%;
+            max-width: 1100px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 40px rgba(157, 78, 221, 0.25);
+        }
+
+        .rank-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bronze { color: #CD853F; text-shadow: 0 0 10px rgba(205, 133, 63, 0.4); }
+        .silver { color: #00BFFF; text-shadow: 0 0 10px rgba(0, 191, 255, 0.4); }
+        .gold { color: #FFD700; text-shadow: 0 0 15px rgba(255, 215, 0, 0.5); }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .details-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .details-btn:hover {
+            background: var(--accent-purple);
+            box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+        }
+
+        /* Блок механик и сезона (ПО СЕРЕДИНЕ) */
+        .season-section {
+            width: 90%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-purple);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 40px rgba(157, 78, 221, 0.2);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .season-section h2 {
+            font-size: 2rem;
+            color: var(--accent-glow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .season-intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .season-card {
+            background: rgba(11, 9, 20, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .season-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-glow);
+        }
+
+        .season-card h3 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .season-card h3::before {
+            content: "✨";
+            margin-right: 8px;
+        }
+
+        .season-card ul {
+            list-style: none;
+        }
+
+        .season-card li {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .season-card li::before {
+            content: "✔";
+            color: var(--accent-glow);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* Блок новых крафтов (СНИЗУ) */
+        .crafts-section {
+            width: 90%;
+            max-width: 1100px;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .crafts-section h2 {
+            font-size: 2rem;
+            color: var(--accent-glow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .crafts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .craft-card {
+            background: rgba(11, 9, 20, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .craft-card h3 {
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .craft-card p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 40px);
+            gap: 5px;
+            background: #0b0914;
+            padding: 10px;
+            border-radius: 10px;
+            width: fit-content;
+            margin: 0 auto;
+            border: 1px solid var(--card-border);
+        }
+
+        .recipe-slot {
+            width: 40px;
+            height: 40px;
+            background: #19142b;
+            border: 1px solid #2a224a;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: #fff;
+            text-align: center;
+            padding: 2px;
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 9, 20, 0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-glow);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 480px;
+            position: relative;
+            box-shadow: 0 15px 50px rgba(157, 78, 221, 0.3);
+            animation: scaleUp 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .modal-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .modal-features li::before {
+            content: "✔";
+            color: var(--accent-glow);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .buy-info {
+            background: rgba(157, 78, 221, 0.1);
+            border: 1px solid var(--accent-purple);
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #e0aaff;
+            font-weight: 600;
+        }
+
+        .buy-info a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-note a {
+            color: var(--accent-glow);
+            text-decoration: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Игровой Магазин и Второй Сезон</h1>
+        <p>Привилегии, кастомные механики и новые рецепты сервера</p>
+    </header>
+
+    <!-- 1. ДОНАТЫ СВЕРХУ -->
+    <div class="container">
+        <!-- Bronze -->
+        <div class="card">
+            <h2 class="rank-title bronze">Bronze</h2>
+            <div class="price">50 <span>руб / мес</span></div>
+            <button class="details-btn" onclick="openModal('modal1')">Подробнее</button>
+        </div>
+
+        <!-- Silver -->
+        <div class="card">
+            <h2 class="rank-title silver">Silver</h2>
+            <div class="price">80 <span>руб / мес</span></div>
+            <button class="details-btn" onclick="openModal('modal2')">Подробнее</button>
+        </div>
+
+        <!-- Gold -->
+        <div class="card">
+            <h2 class="rank-title gold">Gold</h2>
+            <div class="price">110 <span>руб / мес</span></div>
+            <button class="details-btn" onclick="openModal('modal3')">Подробнее</button>
+        </div>
+    </div>
+
+    <!-- 2. МЕХАНИКИ И ИНФОРМАЦИЯ О СЕЗОНЕ ПО СЕРЕДИНЕ -->
+    <section class="season-section">
+        <h2>🌟 Добро пожаловать во второй сезон! 🌟</h2>
+        <p class="season-intro">Мы полностью обновили сервер, добавили кучу уникальных механик, атмосферных фишек и переработали привычный геймплей. Готовьтесь к совершенно новому уровню выживания!</p>
+        
+        <div class="season-grid">
+            <div class="season-card">
+                <h3>Мир и Алхимия</h3>
+                <ul>
+                    <li>Высота мира увеличена до 1280 блоков для масштабных баз.</li>
+                    <li>Переработанное пивоварение: уникальные кастомные напитки вместо стандартных зелий.</li>
+                    <li>Кастомная еда и алхимия, меняющая размеры и здоровье персонажа.</li>
+                </ul>
+            </div>
+            <div class="season-card">
+                <h3>Боевая система и PvP</h3>
+                <ul>
+                    <li>Головы игроков выпадают строго при убийстве в PvP с указанием убийцы.</li>
+                    <li>Инструменты для отталкивания мобов без нанесения урона.</li>
+                    <li>Улучшенные рамки: мембрана фантома — невидимость, кремень — фиксация, ножницы — снятие.</li>
+                </ul>
+            </div>
+            <div class="season-card">
+                <h3>Кастомизация и Чат</h3>
+                <ul>
+                    <li>Уникальные сообщения о смерти и убийствах.</li>
+                    <li>Яркие кастомные сообщения при заходе на сервер для привилегий.</li>
+                    <li>Визуальные кланы и команды.</li>
+                    <li>Поддержка карт и стен для кастомных изображений.</li>
+                </ul>
+            </div>
+            <div class="season-card">
+                <h3>Голос, Комфорт и Защита</h3>
+                <ul>
+                    <li>Встроенный голосовой чат и отправка голосовых сообщений в чат.</li>
+                    <li>Система анимаций, эмоций и сидения на любых блоках (GSit).</li>
+                    <li>Надежная система защиты построек и инвентаря.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. НОВЫЕ КРАФТЫ СНИЗУ (ПО КОДУ ПЛАГИНА) -->
+    <section class="crafts-section">
+        <h2>🛠 Новые уникальные крафты</h2>
+        <div class="crafts-grid">
+            <!-- Суп Гигантизма -->
+            <div class="craft-card">
+                <h3 style="color: #ffd700;">Суп Гигантизма</h3>
+                <p>Увеличивает масштаб тела (до макс. 1.25).</p>
+                <div class="recipe-grid">
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Зачар. яблоко</div>
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Золотой слиток</div>
+                    <div class="recipe-slot">Туш. грибы</div>
+                    <div class="recipe-slot">Золотой слиток</div>
+                    <div class="recipe-slot">Аметист</div>
+                    <div class="recipe-slot">Алмаз. блок</div>
+                    <div class="recipe-slot">Аметист</div>
+                </div>
+            </div>
+
+            <!-- Суп Микроноза -->
+            <div class="craft-card">
+                <h3 style="color: #00bfff;">Суп Микроноза</h3>
+                <p>Уменьшает масштаб тела (до мин. 0.75).</p>
+                <div class="recipe-grid">
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Зачар. яблоко</div>
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Золотой слиток</div>
+                    <div class="recipe-slot">Туш. грибы</div>
+                    <div class="recipe-slot">Золотой слиток</div>
+                    <div class="recipe-slot">Энд. жемчуг</div>
+                    <div class="recipe-slot">Изумр. блок</div>
+                    <div class="recipe-slot">Энд. жемчуг</div>
+                </div>
+            </div>
+
+            <!-- Зелье Жизненной Силы -->
+            <div class="craft-card">
+                <h3 style="color: #ff77ff;">Зелье Жизненной Силы</h3>
+                <p>Дает +2 ед. макс. HP навсегда.</p>
+                <div class="recipe-grid">
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Слеза гаста</div>
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Слит. арбуз</div>
+                    <div class="recipe-slot">Зелье</div>
+                    <div class="recipe-slot">Слит. арбуз</div>
+                    <div class="recipe-slot">Незерит</div>
+                    <div class="recipe-slot">Тотем</div>
+                    <div class="recipe-slot">Незерит</div>
+                </div>
+            </div>
+
+            <!-- Зелье Увядания Плоти -->
+            <div class="craft-card">
+                <h3 style="color: #aa44ff;">Зелье Увядания Плоти</h3>
+                <p>Дает -2 ед. макс. HP навсегда.</p>
+                <div class="recipe-grid">
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Слеза гаста</div>
+                    <div class="recipe-slot">Золотой блок</div>
+                    <div class="recipe-slot">Слит. арбуз</div>
+                    <div class="recipe-slot">Зелье</div>
+                    <div class="recipe-slot">Слит. арбуз</div>
+                    <div class="recipe-slot">Пауч. глаз (ферм.)</div>
+                    <div class="recipe-slot">Тотем</div>
+                    <div class="recipe-slot">Пауч. глаз (ферм.)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-note">
+        Чтобы купить, пишите <a href="https://t.me/D1ntro" target="_blank">@D1ntro</a> в телеграмм
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal1')">&times;</span>
+            <h3 class="modal-title bronze">Bronze</h3>
+            <ul class="modal-features">
+                <li>Все возможности обычного игрока (Ванильные команды, GSite и др.)</li>
+                <li>Приоритет входа: 20</li>
+                <li>CoreProtect: проверка изменений блоков (/coreprotect.co)</li>
+                <li>Essentials: /nick, /glow</li>
+                <li>GSit: анимации (сидеть, лежать, ползать и др. — /sit, /lay, /crawl и др.)</li>
+            </ul>
+            <div class="buy-info">
+                Что бы купить пишите @D1ntro в телеграмм
+            </div>
+        </div>
+    </div>
+
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal2')">&times;</span>
+            <h3 class="modal-title silver">Silver</h3>
+            <ul class="modal-features">
+                <li>Включает все возможности Bronze</li>
+                <li>Приоритет входа: 30</li>
+                <li>CoreProtect: /coreprotect.lookup.kill</li>
+                <li>Essentials: /compass, /firework, /ignore, /ptime, /realname, /recipe, /suicide, /beezooka, /kittycannon</li>
+            </ul>
+            <div class="buy-info">
+                Что бы купить пишите @D1ntro в телеграмм
+            </div>
+        </div>
+    </div>
+
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal3')">&times;</span>
+            <h3 class="modal-title gold">Gold</h3>
+            <ul class="modal-features">
+                <li>Включает все возможности Silver</li>
+                <li>Приоритет входа: 40</li>
+                <li>Погода: /pweather</li>
+                <li>Создание рамок/картин: /imageframe.create</li>
+                <li>CustomJoin: кастомный вход (customjoin.use)</li>
+            </ul>
+            <div class="buy-info">
+                Что бы купить пишите @D1ntro в телеграмм
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
+```
